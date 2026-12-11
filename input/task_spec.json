@@ -1,0 +1,139 @@
+{
+  "title": "Geometry Lead task: exact tool-centre offset of a D-plate silhouette",
+  "units": "mm",
+  "coordinate_system": "2D, origin at the centre of the base circle, x right, y up",
+  "outer_profile": {
+    "base_circle": {
+      "shape": "circle",
+      "center": [
+        0,
+        0
+      ],
+      "radius": 60.0
+    },
+    "flat": {
+      "shape": "vertical-cut",
+      "description": "material removed for x > 45",
+      "x": 45.0,
+      "direction": "right"
+    },
+    "flat_corner_fillets": {
+      "shape": "circular-corner",
+      "radius": 6.0,
+      "tangent_to": [
+        "flat",
+        "base_circle"
+      ]
+    },
+    "notch": {
+      "shape": "rectangle-cut",
+      "description": "open slot from the bottom of the circle up to the floor",
+      "x_min": -7.0,
+      "x_max": 7.0,
+      "y_max": -45.0,
+      "y_min": null,
+      "cornerradius": 4.0,
+      "mouth_corners": "sharp (walls meet the base circle)"
+    }
+  },
+  "pocket": {
+    "rounded_rectangle": {
+      "shape": "rectangle",
+      "x_min": -35.0,
+      "x_max": 15.0,
+      "y_min": -5.0,
+      "y_max": 25.0,
+      "corner_radius": 8.0
+    },
+    "slot": {
+      "description": "opens into the pocket's left wall",
+      "shape": "rectangle",
+      "x_min": -55.0,
+      "x_max": -35.0,
+      "y_min": 4.0,
+      "y_max": 16.0,
+      "end_corner_fillets": {
+        "radius": 0.40
+      },
+      "junction_corners": "sharp"
+    }
+  },
+  "cases": [
+    {
+      "name": "outer_R5",
+      "profile": "outer_profile",
+      "side": "outside the material",
+      "tool_diameter": 10.0,
+      "tool_radius": 5.0
+    },
+    {
+      "name": "outer_R8",
+      "profile": "outer_profile",
+      "side": "outside the material",
+      "tool_diameter": 16.0,
+      "tool_radius": 8.0
+    },
+    {
+      "name": "pocket_R5",
+      "profile": "pocket",
+      "side": "inside the pocket",
+      "tool_diameter": 10.0,
+      "tool_radius": 5.0
+    },
+    {
+      "name": "pocket_R8",
+      "profile": "pocket",
+      "side": "inside the pocket",
+      "tool_diameter": 16.0,
+      "tool_radius": 8.0
+    }
+  ],
+  "tolerances": {
+    "acceptance_mm": 0.01,
+    "target_mm": 0.001,
+    "join_gap_mm": 0.001,
+    "tangency_deg": 0.05
+  },
+  "output_schema": {
+    "case": "string",
+    "tool_radius": "number",
+    "segments": [
+      {
+        "type": "line",
+        "start": [
+          0,
+          0
+        ],
+        "end": [
+          0,
+          0
+        ]
+      },
+      {
+        "type": "arc",
+        "start": [
+          0,
+          0
+        ],
+        "end": [
+          0,
+          0
+        ],
+        "center": [
+          0,
+          0
+        ],
+        "ccw": true
+      }
+    ],
+    "sharp_corners": [
+      [
+        0,
+        0
+      ]
+    ],
+    "unreachable": [
+      "string"
+    ]
+  }
+}
